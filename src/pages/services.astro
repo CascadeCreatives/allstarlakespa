@@ -1,6 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { showBodyTreatments, showSpaPackages } from '../data/services';
+import { showBodyTreatments, showSpaPackages, massagePricing } from '../data/services';
 import Banner from '../components/Banner.astro';
 ---
 <Layout
@@ -44,6 +44,16 @@ import Banner from '../components/Banner.astro';
         <p><!--EDIT:wellness_desc1-->Our wellness massage menu is designed to melt stress and renew your body, mind, and soul. Our most popular treatments — <strong>hot stone</strong> and <strong>deep tissue</strong> — draw guests back again and again. Every session is fully customized; our therapists listen and adapt in real time.<!--/EDIT:wellness_desc1--></p>
         <p><!--EDIT:wellness_desc2-->On Lake Bellevue, our naturally calming environment deepens every session. Many guests arrive wound tight and leave genuinely restored.<!--/EDIT:wellness_desc2--></p>
         <div class="tags"><span class="tag">Swedish Massage</span><span class="tag">Deep Tissue Massage</span><span class="tag">Hot Stone Massage</span><span class="tag">Prenatal Massage</span><span class="tag">Sports Massage</span><span class="tag">Reflexology</span><span class="tag">Cupping</span><span class="tag">Aromatherapy</span><span class="tag">Scalp Massage</span></div>
+
+        <div class="price-box">
+          <p class="lbl" style="margin-bottom:1rem">Massage Pricing</p>
+          <ul class="price-list">
+            {massagePricing.map((tier) => (
+              <li><span class="price-dur">{tier.label}</span><span class="price-dot"></span><span class="price-amt">${tier.price}</span></li>
+            ))}
+          </ul>
+          <p class="note-s">Using insurance for medical massage? <a href="tel:4254521772">Call 425.452.1772</a> with any coverage questions.</p>
+        </div>
       </div>
     </div>
     <div class="svc-blk">
