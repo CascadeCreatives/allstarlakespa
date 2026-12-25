@@ -4,7 +4,7 @@ import Nav from '../components/Nav.astro';
 import AlertBar from '../components/AlertBar.astro';
 import Footer from '../components/Footer.astro';
 import { address, addressOneLine, phone, relocation } from '../data/location';
-import { showBodyTreatments, showSpaPackages, massagePricing } from '../data/services';
+import { showBodyTreatments, showSpaPackages, massagePricing, medicalPricing } from '../data/services';
 
 interface Props {
   title?: string;
@@ -37,8 +37,19 @@ const massageOffers = massagePricing.map((tier) => ({
   },
   eligibleDuration: { '@type': 'QuantitativeValue', value: tier.minutes, unitCode: 'MIN' },
 }));
+const medicalOffers = [
+  { name: '1 hour Medical Massage Bellevue WA', price: medicalPricing.standard },
+  { name: '1 hour Medical Massage Bellevue WA, paid at time of service', price: medicalPricing.timeOfService },
+].map(({ name, price }) => ({
+  '@type': 'Offer',
+  price: String(price),
+  priceCurrency: 'USD',
+  itemOffered: { '@type': 'Service', name, serviceType: 'Medical Massage' },
+  eligibleDuration: { '@type': 'QuantitativeValue', value: medicalPricing.minutes, unitCode: 'MIN' },
+}));
 const offerCatalog = JSON.stringify([
   ...massageOffers,
+  ...medicalOffers,
   ...serviceOffers.map((name) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name } })),
 ]);
 
