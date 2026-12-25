@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { hoursShort } from '../data/hours';
 import { address, addressDot, relocation } from '../data/location';
 import Banner from '../components/Banner.astro';
 import InsuranceBadges from '../components/InsuranceBadges.astro';
@@ -102,7 +103,7 @@ import InsuranceBadges from '../components/InsuranceBadges.astro';
         <a href="https://allstarlakespa.boomtime.com/lgift" target="_blank" rel="noopener" class="btn btn-o btn-lg">Buy a Gift Certificate →</a>
       </div>
       <a href="tel:4254521772" class="sp-bottom-phone">425.452.1772</a>
-      <p class="sp-bottom-hours">Mon &amp; Fri 9am–7pm · Tue–Thu 10am–9pm · Sat 9am–9pm</p>
+      <p class="sp-bottom-hours">{hoursShort}</p>
       <p class="sp-bottom-addr">{relocation.active && <>Temporarily at {address.building} · </>}{addressDot}<br>Serving Bellevue, Kirkland, Redmond, Issaquah, Mercer Island &amp; the Eastside</p>
     </div>
   </section>

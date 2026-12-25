@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { hoursShort } from '../data/hours';
 import Banner from '../components/Banner.astro';
 import YouTube from '../components/YouTube.astro';
 import { address, addressOneLine, permanentAddress, relocation, mapsLink } from '../data/location';
@@ -47,7 +48,7 @@ import { address, addressOneLine, permanentAddress, relocation, mapsLink } from 
       <div class="about-cta-block">
         <span class="lbl">Call Us</span>
         <a href="tel:4254521772" class="about-phone">425.452.1772</a>
-        <p class="about-hours">Mon &amp; Fri 9am–7pm &nbsp;·&nbsp; Tue–Thu 10am–9pm &nbsp;·&nbsp; Sat 9am–9pm</p>
+        <p class="about-hours">{hoursShort}</p>
       </div>
     </div>
     <img src="/photos/photo-about-story.jpg"

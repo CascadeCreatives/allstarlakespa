@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { hoursShort, hoursList } from '../data/hours';
 import Banner from '../components/Banner.astro';
 import InsuranceBadges from '../components/InsuranceBadges.astro';
 import { address, addressOneLine, permanentAddress, relocation, mapsLink, mapsEmbed, phone } from '../data/location';
@@ -9,8 +10,8 @@ import { address, addressOneLine, permanentAddress, relocation, mapsLink, mapsEm
     ? `Contact & Hours | All Star Massage and Spa | Temporarily at ${address.building}, Bellevue`
     : "Contact & Hours | All Star Massage and Spa | 425.452.1772"}
   description={relocation.active
-    ? `All Star Massage and Spa is temporarily located at ${addressOneLine} (${address.building}), with plans to reopen at Lake Bellevue in ${relocation.returnLabel}. Call ${phone.display}. Mon & Fri 9am-7pm, Tue-Thu 10am-9pm, Sat 9am-9pm.`
-    : `Contact All Star Massage and Spa at ${addressOneLine}. Call ${phone.display}. Mon & Fri 9am-7pm, Tue-Thu 10am-9pm, Sat 9am-9pm.`}>
+    ? `All Star Massage and Spa is temporarily located at ${addressOneLine} (${address.building}), with plans to reopen at Lake Bellevue in ${relocation.returnLabel}. Call ${phone.display}. ${hoursShort}.`
+    : `Contact All Star Massage and Spa at ${addressOneLine}. Call ${phone.display}. ${hoursShort}.`}>
   <main class="page" id="main-content">
 <Banner
     image={relocation.active ? "/photos/photo-bellewood-banner.jpg" : "/photos/photo-banner-contact.jpg"}
@@ -96,8 +97,7 @@ import { address, addressOneLine, permanentAddress, relocation, mapsLink, mapsEm
       </div>
       <div>
         <span class="ci-lbl">Hours</span>
-        <p>Mon &amp; Fri: 9:00 am &ndash; 7:00 pm<br>Tue / Wed / Thu: 10:00 am &ndash; 9:00 pm<br>Saturday: 9:00 am &ndash; 9:00 pm<br>Sunday: Closed</p>
-        {relocation.active && <p class="ci-note">Please call {phone.display} to confirm hours at our temporary location.</p>}
+        <p>{hoursList.map((h) => <>{h.days}: {h.time}<br /></>)}</p>
       </div>
       <div>
         <span class="ci-lbl">Parking &amp; Access</span>

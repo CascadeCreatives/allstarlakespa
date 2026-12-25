@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { hoursShort } from '../data/hours';
 import { address } from '../data/location';
 import Banner from '../components/Banner.astro';
 ---
@@ -32,7 +33,7 @@ import Banner from '../components/Banner.astro';
       <div class="gift-bonus">
         <p><strong style="color:var(--char)">🎁 Current Special:</strong> Take a Spa Day — scented foot soak, paraffin dip, classic facial, aromatic scalp massage, beverage &amp; snack. All for <!--EDIT:gift_spaday_price-->$99<!--/EDIT:gift_spaday_price-->. A wonderful gift for someone who deserves a full day of care.</p>
       </div>
-      <p class="body-s">Questions? <a href="tel:4254521772" style="color:var(--sage-dk)">425.452.1772</a> · Mon &amp; Fri 9am–7pm · Tue–Thu 10am–9pm · Sat 9am–9pm</p>
+      <p class="body-s">Questions? <a href="tel:4254521772" style="color:var(--sage-dk)">425.452.1772</a> · {hoursShort}</p>
     </div>
   </div>
   </main>
