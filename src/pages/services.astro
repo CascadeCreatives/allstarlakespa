@@ -1,6 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { showBodyTreatments, showSpaPackages, massagePricing, medicalPricing, hotStoneAddOn } from '../data/services';
+import { showBodyTreatments, showSpaPackages, massagePricing, medicalPricing, medicalTimeOfService, hotStoneAddOn, usd } from '../data/services';
 import Banner from '../components/Banner.astro';
 ---
 <Layout
@@ -33,10 +33,12 @@ import Banner from '../components/Banner.astro';
         <div class="price-box">
           <p class="lbl" style="margin-bottom:1rem">Medical Massage Pricing</p>
           <ul class="price-list">
-            <li><span class="price-dur">1 hour</span><span class="price-dot"></span><span class="price-amt">${medicalPricing.standard}</span></li>
-            <li><span class="price-dur">1 hour, paid at time of service</span><span class="price-dot"></span><span class="price-amt">${medicalPricing.timeOfService}</span></li>
+            {medicalPricing.map((tier) => (
+              <li><span class="price-dur">{tier.label}</span><span class="price-dot"></span><span class="price-amt">{usd(tier.price)}</span></li>
+            ))}
+            <li><span class="price-dur">1 hour, paid at time of service</span><span class="price-dot"></span><span class="price-amt">{usd(medicalTimeOfService)}</span></li>
           </ul>
-          <p class="note-s">Pay at the time of service and your 1 hour medical massage is ${medicalPricing.timeOfService} instead of ${medicalPricing.standard}.</p>
+          <p class="note-s">Pay at the time of service and your 1 hour medical massage is {usd(medicalTimeOfService)} instead of {usd(medicalPricing[0].price)}.</p>
         </div>
         <p class="note-s">We accept Regence, Premera, Blue Cross Blue Shield, Aetna, United Healthcare, Kaiser, First Choice, PIP, and Workers' Comp. Please call your insurance to verify coverage before your visit. Questions? <a href="tel:4254521772">Call us at 425.452.1772</a>.</p>
       </div>

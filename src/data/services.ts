@@ -26,8 +26,15 @@ export const massagePricing = [
 /** Hot stones, added to any massage session. */
 export const hotStoneAddOn = 20;
 
-/**
- * Medical massage, 1 hour. `timeOfService` is the discounted price for
- * patients who pay at the time of service.
- */
-export const medicalPricing = { minutes: 60, standard: 190, timeOfService: 115 };
+/** Medical massage, standard (insurance-billed) prices. Works out to $190 an hour. */
+export const medicalPricing = [
+  { label: '1 hour', minutes: 60, price: 190 },
+  { label: '45 minutes', minutes: 45, price: 142.5 },
+  { label: '30 minutes', minutes: 30, price: 95 },
+];
+
+/** Discounted 1 hour medical massage for patients who pay at the time of service. */
+export const medicalTimeOfService = 115;
+
+/** 190 -> "$190", 142.5 -> "$142.50" */
+export const usd = (n: number) => '$' + (Number.isInteger(n) ? String(n) : n.toFixed(2));
