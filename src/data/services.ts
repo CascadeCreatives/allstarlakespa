@@ -17,7 +17,14 @@ export const showSpaPackages = false;
  * structured data. Edit the numbers here and both update together.
  */
 export const massagePricing = [
-  { label: '1 hour', minutes: 60, price: 110 },
-  { label: '45 minutes', minutes: 45, price: 85 },
+  { label: '75 minutes', minutes: 75, price: 140 },
+  { label: '1 hour', minutes: 60, price: 115 },
+  { label: '45 minutes', minutes: 45, price: 90 },
   { label: '30 minutes', minutes: 30, price: 58 },
 ];
+
+/**
+ * Medical massage, 1 hour. `timeOfService` is the discounted price for
+ * patients who pay at the time of service.
+ */
+export const medicalPricing = { minutes: 60, standard: 190, timeOfService: 115 };
