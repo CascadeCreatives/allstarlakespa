@@ -11,3 +11,13 @@
 
 export const showBodyTreatments = false;
 export const showSpaPackages = false;
+
+/**
+ * Massage pricing, shown on /services and published in the LocalBusiness
+ * structured data. Edit the numbers here and both update together.
+ */
+export const massagePricing = [
+  { label: '1 hour', minutes: 60, price: 110 },
+  { label: '45 minutes', minutes: 45, price: 85 },
+  { label: '30 minutes', minutes: 30, price: 58 },
+];
