@@ -1,6 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { showBodyTreatments, showSpaPackages, massagePricing, medicalPricing, medicalTimeOfService, hotStoneAddOn, usd } from '../data/services';
+import { showBodyTreatments, showSpaPackages, massagePricing, medicalPricing, medicalTimeOfService, hotStoneAddOn, facialPricing, showOtherFacials, otherFacials, usd } from '../data/services';
 import Banner from '../components/Banner.astro';
 ---
 <Layout
@@ -78,12 +78,21 @@ import Banner from '../components/Banner.astro';
       </div>
       <div class="svc-blk-c">
         <p><!--EDIT:facials_intro-->Our estheticians provide expert, personalized facials tailored to your skin type and concerns. Every facial includes a detailed skin consultation so your treatment is precisely customized.<!--/EDIT:facials_intro--></p>
-        <div class="tags"><span class="tag">European Facial</span><span class="tag">Signature Facial</span><span class="tag">Anti-Aging</span><span class="tag">Brightening Facial</span><span class="tag">Sensitive Skin</span><span class="tag">Deep Cleansing</span><span class="tag">Hydration Treatment</span></div>
+        {showOtherFacials && <div class="tags">{otherFacials.map((name) => <span class="tag">{name}</span>)}</div>}
+
+        <div class="price-box">
+          <p class="lbl" style="margin-bottom:1rem">Facial Pricing</p>
+          <ul class="price-list">
+            {facialPricing.map((f) => (
+              <li><span class="price-dur">{f.name}, {f.length}</span><span class="price-dot"></span><span class="price-amt">{usd(f.price)}</span></li>
+            ))}
+          </ul>
+        </div>
 
         <div style="margin-top:1.5rem;border:1px solid var(--stone-lt);padding:1.5rem 2rem">
           <p class="lbl" style="margin-bottom:1rem">Featured Treatment</p>
           <h4 style="font-family:var(--fd);font-size:1.4rem;font-weight:300;margin-bottom:.3rem">European Facial</h4>
-          <p style="font-size:.82rem;color:var(--sage-dk);font-weight:500;margin-bottom:.75rem"><!--EDIT:facial_duration-->1 hr 25 min<!--/EDIT:facial_duration--> &nbsp;·&nbsp; <!--EDIT:facial_price-->$150<!--/EDIT:facial_price--></p>
+          <p style="font-size:.82rem;color:var(--sage-dk);font-weight:500;margin-bottom:.75rem"><!--EDIT:facial_duration-->1 hr 25 min<!--/EDIT:facial_duration--> &nbsp;·&nbsp; <!--EDIT:facial_price-->$180<!--/EDIT:facial_price--></p>
           <p class="svc-blk-c p" style="font-size:.88rem"><!--EDIT:facial_desc-->A deeply relaxing facial using steam vapor to open pores, allowing gentle cleansing and exfoliation. A nutrient-rich, skin-specific masque then tones and tightens the skin for amazing results, followed by toning and moisture protection. Includes a soothing massage of the face, neck, scalp, and décolleté.<!--/EDIT:facial_desc--></p>
         </div>
 
