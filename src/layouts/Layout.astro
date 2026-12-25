@@ -5,7 +5,7 @@ import AlertBar from '../components/AlertBar.astro';
 import Footer from '../components/Footer.astro';
 import { hoursSchema } from '../data/hours';
 import { address, addressOneLine, phone, relocation } from '../data/location';
-import { showBodyTreatments, showSpaPackages, massagePricing, medicalPricing, medicalTimeOfService, hotStoneAddOn } from '../data/services';
+import { showBodyTreatments, showSpaPackages, massagePricing, medicalPricing, medicalTimeOfService, hotStoneAddOn, facialPricing } from '../data/services';
 
 interface Props {
   title?: string;
@@ -51,6 +51,13 @@ const medicalOffers = [
 const offerCatalog = JSON.stringify([
   ...massageOffers,
   ...medicalOffers,
+  ...facialPricing.map((f) => ({
+    '@type': 'Offer',
+    price: f.price.toFixed(2),
+    priceCurrency: 'USD',
+    itemOffered: { '@type': 'Service', name: `${f.name} Bellevue WA`, serviceType: 'Facial' },
+    eligibleDuration: { '@type': 'QuantitativeValue', value: f.minutes, unitCode: 'MIN' },
+  })),
   {
     '@type': 'Offer',
     price: String(hotStoneAddOn),
