@@ -1,6 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { showBodyTreatments, showSpaPackages, massagePricing, medicalPricing } from '../data/services';
+import { showBodyTreatments, showSpaPackages, massagePricing, medicalPricing, hotStoneAddOn } from '../data/services';
 import Banner from '../components/Banner.astro';
 ---
 <Layout
@@ -60,6 +60,7 @@ import Banner from '../components/Banner.astro';
             {massagePricing.map((tier) => (
               <li><span class="price-dur">{tier.label}</span><span class="price-dot"></span><span class="price-amt">${tier.price}</span></li>
             ))}
+            <li><span class="price-dur">Add hot stones to any session</span><span class="price-dot"></span><span class="price-amt">+${hotStoneAddOn}</span></li>
           </ul>
           <p class="note-s">Using insurance for medical massage? <a href="tel:4254521772">Call 425.452.1772</a> with any coverage questions.</p>
         </div>
