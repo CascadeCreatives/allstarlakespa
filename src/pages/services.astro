@@ -1,6 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { showBodyTreatments, showSpaPackages, massagePricing } from '../data/services';
+import { showBodyTreatments, showSpaPackages, massagePricing, medicalPricing } from '../data/services';
 import Banner from '../components/Banner.astro';
 ---
 <Layout
@@ -29,6 +29,15 @@ import Banner from '../components/Banner.astro';
         <p><!--EDIT:medical_desc1-->Our medical massage program focuses on physical healing, rehabilitation, and chronic pain reduction. Sessions are clinically designed — reducing inflammation, improving range of motion, addressing scar tissue, and relieving nerve compression. We bill most major insurance directly.<!--/EDIT:medical_desc1--></p>
         <p><!--EDIT:medical_desc2-->Whether you're recovering from an injury, managing a chronic condition, or filing a Workers' Compensation claim, our credentialed therapists have the expertise to help.<!--/EDIT:medical_desc2--></p>
         <div class="tags"><span class="tag">Injury Rehabilitation</span><span class="tag">Chronic Pain Relief</span><span class="tag">Post-Surgical Recovery</span><span class="tag">Neck &amp; Back</span><span class="tag">Shoulder &amp; Rotator Cuff</span><span class="tag">Sciatica</span><span class="tag">Insurance Billed</span><span class="tag">PIP Claims</span><span class="tag">Workers' Comp</span></div>
+
+        <div class="price-box">
+          <p class="lbl" style="margin-bottom:1rem">Medical Massage Pricing</p>
+          <ul class="price-list">
+            <li><span class="price-dur">1 hour</span><span class="price-dot"></span><span class="price-amt">${medicalPricing.standard}</span></li>
+            <li><span class="price-dur">1 hour, paid at time of service</span><span class="price-dot"></span><span class="price-amt">${medicalPricing.timeOfService}</span></li>
+          </ul>
+          <p class="note-s">Pay at the time of service and your 1 hour medical massage is ${medicalPricing.timeOfService} instead of ${medicalPricing.standard}.</p>
+        </div>
         <p class="note-s">We accept Regence, Premera, Blue Cross Blue Shield, Aetna, United Healthcare, Kaiser, First Choice, PIP, and Workers' Comp. Please call your insurance to verify coverage before your visit. Questions? <a href="tel:4254521772">Call us at 425.452.1772</a>.</p>
       </div>
     </div>
