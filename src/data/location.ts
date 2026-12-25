@@ -3,7 +3,8 @@
  *
  * TEMPORARY RELOCATION — September 2026
  * Following the fire at the 9 Lake Bellevue Drive location, the spa is
- * operating out of Bellewood Place, reopening Tuesday, September 15, 2026.
+ * operating out of Bellewood Place (open there since September 15, 2026).
+ * It plans to reopen at Lake Bellevue in April 2027.
  *
  * TO REVERT WHEN THE LAKE BELLEVUE LOCATION REOPENS:
  *   1. Set `relocation.active = false` below.
@@ -44,11 +45,8 @@ export const temporaryAddress = {
 export const relocation = {
   /** Set to false when the Lake Bellevue location reopens. */
   active: true,
-  reopenDate: '2026-09-15',
-  reopenLabel: 'Tuesday, September 15',
-  reopenShort: 'Tue, Sept 15',
-  /** How long the spa expects to operate from the temporary location. */
-  untilLabel: 'February 2027',
+  /** When the spa plans to reopen at Lake Bellevue. Shown across the site as a plan, not a promise. */
+  returnLabel: 'April 2027',
   reason:
     'Following a fire at our Lake Bellevue location, we have temporarily relocated to Bellewood Place.',
 };

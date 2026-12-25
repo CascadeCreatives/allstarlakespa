@@ -43,7 +43,7 @@ const offerCatalog = JSON.stringify([
 ]);
 
 const schemaDescription = relocation.active
-  ? `Bellevue massage and spa. Medical massage, wellness massage${showBodyTreatments ? ', facials and body treatments' : ' and facials'}. ${relocation.reason} Reopening at ${address.building}, ${addressOneLine}, on ${relocation.reopenLabel}, 2026, and operating from there through ${relocation.untilLabel}. Insurance accepted.`
+  ? `Bellevue massage and spa. Medical massage, wellness massage${showBodyTreatments ? ', facials and body treatments' : ' and facials'}. ${relocation.reason} Now open at ${address.building}, ${addressOneLine}. Planning to reopen at Lake Bellevue in ${relocation.returnLabel}. Insurance accepted.`
   : "Bellevue's premier lakeside massage and spa. Medical massage, wellness massage, facials and body treatments on Lake Bellevue. Insurance accepted.";
 ---
 <!DOCTYPE html>
@@ -107,11 +107,6 @@ const schemaDescription = relocation.active
   window.addEventListener('resize', sync);
   window.addEventListener('load', sync);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(sync);
-  var lede = document.getElementById('alertLede');
-  if (lede) {
-    var open = new Date(lede.getAttribute('data-open') + 'T00:00:00-07:00');
-    if (new Date() >= open) lede.textContent = lede.getAttribute('data-after');
-  }
 })();
 function toggleMob() {
   const m = document.getElementById('mobMenu');
