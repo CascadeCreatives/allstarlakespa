@@ -20,7 +20,6 @@ export const massagePricing = [
   { label: '75 minutes', minutes: 75, price: 140 },
   { label: '1 hour', minutes: 60, price: 115 },
   { label: '45 minutes', minutes: 45, price: 90 },
-  { label: '30 minutes', minutes: 30, price: 58 },
 ];
 
 /**
