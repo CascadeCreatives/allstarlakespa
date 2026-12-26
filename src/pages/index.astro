@@ -18,7 +18,11 @@ import YouTube from '../components/YouTube.astro';
         <a href="https://www.secure-booker.com/allstarmassage/MakeAppointment/Search.aspx" target="_blank" rel="noopener" class="btn btn-p btn-lg">Book an Appointment</a>
         <a href="/gift" class="btn btn-o btn-lg">Send a Gift Card</a>
       </div>
-      <p class="hero-ph">Call us: <a href="tel:4254521772">425.452.1772</a> &nbsp;·&nbsp; {hoursShort}</p>
+      <p class="hero-ph">
+        <span>Call us: <a href="tel:4254521772">425.452.1772</a></span>
+        <span>Fax: 425.450.0365</span>
+        {hoursShort.split(' · ').map((part) => <span>{part}</span>)}
+      </p>
     </div>
     <div class="hero-r">
       <img src="/photos/photo-hero.jpg"
